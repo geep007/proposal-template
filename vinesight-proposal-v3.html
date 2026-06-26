@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Redesign Proposal — Vinesight</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f9f8;
+      --page: #ffffff;
+      --text: #111111;
+      --sub: #444444;
+      --muted: #888888;
+      --border: #e5e5e5;
+      --accent: #6e1c1c;
+      --accent-light: #f5eded;
+      --red: #c0392b;
+      --orange: #d35400;
+      --green: #1a6641;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PAGE WRAPPER — feels like a printed document */
+    .page {
+      max-width: 780px;
+      margin: 40px auto;
+      background: var(--page);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    /* COVER */
+    .cover {
+      background: #0f0f0e;
+      padding: 72px 64px 60px;
+      color: #fff;
+    }
+    .cover-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 36px;
+    }
+    .cover h1 {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 40px;
+      color: #fff;
+    }
+    .cover-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 28px;
+    }
+    .cover-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cover-meta span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.04em;
+    }
+    .cover-meta strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+    /* BODY CONTENT */
+    .body { padding: 0 64px; }
+
+    /* SECTIONS */
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+    .lead {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.75;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    /* FINDINGS */
+    .findings { display: flex; flex-direction: column; gap: 0; }
+    .finding {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .finding:last-child { border-bottom: none; }
+    .finding-left { padding-top: 2px; }
+    .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .badge-critical { background: #fde8e8; color: var(--red); }
+    .badge-high     { background: #fdf0e0; color: var(--orange); }
+    .finding-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .finding-desc {
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+
+    /* SCOPE GRID */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .scope-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      background: var(--bg);
+    }
+    .scope-card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .scope-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .scope-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .scope-card ul li {
+      font-size: 12px;
+      color: var(--sub);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .scope-card ul li:last-child { border-bottom: none; }
+    .scope-card ul li::before {
+      content: '→';
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* INVESTMENT */
+    .invest-box {
+      border: 1.5px solid var(--text);
+      border-radius: 6px;
+      padding: 36px 40px;
+      margin-bottom: 20px;
+    }
+    .invest-price {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .invest-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .invest-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .invest-list { list-style: none; padding: 0; }
+    .invest-list li {
+      font-size: 13px;
+      color: var(--sub);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .invest-list li:last-child { border-bottom: none; }
+    .invest-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .invest-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--border);
+    }
+
+    /* NEXT STEPS */
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step h3 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .step p { font-size: 13px; color: var(--sub); }
+
+    /* REFERENCE SITES */
+    .ref-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ref-card {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ref-card:hover { border-color: var(--text); background: var(--bg); }
+    .ref-icon {
+      width: 52px;
+      height: 36px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      overflow: hidden;
+    }
+    .ref-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .ref-info h3 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .ref-info p { font-size: 12px; color: var(--sub); line-height: 1.4; }
+    .ref-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+    .ref-tag.primary { background: #0f0f0e; color: #fff; border-color: #0f0f0e; }
+
+    /* FOOTER */
+    .footer {
+      background: #0f0f0e;
+      padding: 44px 64px;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .footer-sub { font-size: 13px; margin-bottom: 24px; color: rgba(255,255,255,0.45); }
+    .footer-cta {
+      display: inline-block;
+      background: #fff;
+      color: #000;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-bottom: 36px;
+      transition: background 0.2s;
+    }
+    .footer-cta:hover { background: #e0f0a0; }
+    .footer-meta {
+      display: flex;
+      gap: 24px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      flex-wrap: wrap;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; border: none; margin: 0; max-width: 100%; }
+      .section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .page { margin: 0; border-radius: 0; border: none; }
+      .cover, .body, .footer { padding-left: 28px; padding-right: 28px; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .finding { grid-template-columns: 1fr; gap: 8px; }
+      .ref-card { grid-template-columns: 1fr; }
+      .ref-icon { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-tag">Website Redesign Proposal</div>
+    <h1>Vinesight<br>Website Revamp</h1>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Prepared for <strong>Michael @ Vinesight</strong></span>
+      <span>Date <strong>26 June 2026</strong></span>
+      <span>Prepared by <strong>Geet & Darshan · Webflow Premium Partner</strong></span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- SECTION 1: WHAT WE FOUND -->
+    <div class="section">
+      <div class="section-num">01 — Audit</div>
+      <div class="section-title">What we found on the current site</div>
+      <p class="lead">A quick review of vinesight.com surfaced four issues that are costing you credibility with the enterprise buyers you're trying to reach.</p>
+
+      <div class="findings">
+        <div class="finding">
+          <div class="finding-left">
+            <span class="badge badge-critical">Critical</span>
+          </div>
+          <div>
+            <div class="finding-title">Broken pages & URL typo</div>
+            <div class="finding-desc">The "How it Works" nav link leads to a 404. The About page URL has a misspelling baked in (<code>/about-vinsesight</code>). Navigation items also differ between pages — looks unfinished to any visitor who clicks around.</div>
+          </div>
+        </div>
+        <div class="finding">
+          <div class="finding-left">
+            <span class="badge badge-critical">Critical</span>
+          </div>
+          <div>
+            <div class="finding-title">No social proof anywhere</div>
+            <div class="finding-desc">No client logos, no testimonials, no named customers. The About page mentions investors but shows nothing. Enterprise buyers won't book a demo without recognising someone else using the product.</div>
+          </div>
+        </div>
+        <div class="finding">
+          <div class="finding-left">
+            <span class="badge badge-high">High</span>
+          </div>
+          <div>
+            <div class="finding-title">Generic hero, no product shown</div>
+            <div class="finding-desc">"Protect Your Brand" is too broad — it could be anyone. The real hook (the 4–12 hour Decision Window) is buried three screens down. And there's not a single product screenshot on any page.</div>
+          </div>
+        </div>
+        <div class="finding">
+          <div class="finding-left">
+            <span class="badge badge-high">High</span>
+          </div>
+          <div>
+            <div class="finding-title">Inconsistent design throughout</div>
+            <div class="finding-desc">Teal CTA buttons clash with the maroon palette. Navigation changes between pages. The footer has no social links. The overall impression is two half-finished projects stitched together.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: WHAT WE'LL BUILD -->
+    <div class="section">
+      <div class="section-num">02 — Scope</div>
+      <div class="section-title">What the redesign covers</div>
+      <p class="lead">A complete UI/UX redesign inspired by Blackbird.AI — built and delivered in Webflow. Covers the homepage, a new platform page, the about page, and all global elements.</p>
+
+      <div class="scope-grid">
+        <div class="scope-card">
+          <div class="scope-card-label">Homepage</div>
+          <h3>New hero & social proof</h3>
+          <ul>
+            <li>Decision Window headline</li>
+            <li>Product screenshot / dashboard</li>
+            <li>Client logo strip</li>
+            <li>Feature cards + blog preview</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <div class="scope-card-label">Platform Page (new)</div>
+          <h3>Show the product working</h3>
+          <ul>
+            <li>How narrative tracking works</li>
+            <li>Feature breakdown with UI shots</li>
+            <li>Demo CTA</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <div class="scope-card-label">About Page</div>
+          <h3>Rebuild credibility</h3>
+          <ul>
+            <li>Team section with headshots</li>
+            <li>Investor logos & backing</li>
+            <li>Mission / origin story</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <div class="scope-card-label">Site-Wide</div>
+          <h3>Polish everything</h3>
+          <ul>
+            <li>Unified dark design system</li>
+            <li>Fix all broken URLs & nav</li>
+            <li>Footer + social links</li>
+            <li>Animations & interactions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: REFERENCES -->
+    <div class="section">
+      <div class="section-num">03 — References</div>
+      <div class="section-title">Design direction & inspiration</div>
+      <p class="lead">These are the sites we'll draw from — competitors and adjacent players who've solved the same credibility and design challenges Vinesight faces. Blackbird.AI is the primary target; the others inform specific elements.</p>
+
+      <div class="ref-grid">
+        <a class="ref-card" href="https://blackbird.ai" target="_blank">
+          <div class="ref-icon" style="background:#000; color:#4ade80; font-size:8px; letter-spacing:0; font-weight:800;">BLKBRD</div>
+          <div class="ref-info">
+            <h3>Blackbird.AI — blackbird.ai</h3>
+            <p>Primary reference. Dark narrative intelligence platform. Sets the tone for: dark design system, prominent client logos, platform dashboard screenshot, solutions by industry, and award badges.</p>
+          </div>
+          <span class="ref-tag primary">Primary ref</span>
+        </a>
+
+        <a class="ref-card" href="https://www.dataminr.com" target="_blank">
+          <div class="ref-icon" style="background:#0f1a3a; color:#6b8cff; font-size:8px; font-weight:700;">DATA<br>MINR</div>
+          <div class="ref-info">
+            <h3>Dataminr — dataminr.com</h3>
+            <p>Real-time event and threat intelligence. Reference for: strong nav architecture (Products / Use Cases / Partners / Resources), enterprise-grade trust signals, and structured feature breakdown.</p>
+          </div>
+          <span class="ref-tag">Nav structure</span>
+        </a>
+
+        <a class="ref-card" href="https://www.recordedfuture.com" target="_blank">
+          <div class="ref-icon" style="background:#0000ff; color:#fff; font-size:7px; font-weight:700; letter-spacing:0.02em;">REC<br>FUT</div>
+          <div class="ref-info">
+            <h3>Recorded Future — recordedfuture.com</h3>
+            <p>Cyber threat intelligence. Reference for: clean white + bold accent colour palette, concise feature cards, and how to make a complex AI product feel approachable and enterprise-ready.</p>
+          </div>
+          <span class="ref-tag">Layout clarity</span>
+        </a>
+
+        <a class="ref-card" href="https://www.meltwater.com" target="_blank">
+          <div class="ref-icon" style="background:#f0f4ff; color:#2d4ef5; font-size:8px; font-weight:700;">MELT<br>WATR</div>
+          <div class="ref-info">
+            <h3>Meltwater — meltwater.com</h3>
+            <p>Media intelligence platform. Reference for: how to present social listening / media monitoring to enterprise buyers, client logo treatment, and clear "Solutions by role" navigation.</p>
+          </div>
+          <span class="ref-tag">Social proof</span>
+        </a>
+
+        <a class="ref-card" href="https://www.brandwatch.com" target="_blank">
+          <div class="ref-icon" style="background:#1a0533; color:#c084fc; font-size:8px; font-weight:700; letter-spacing:0.02em;">BRAND<br>WATCH</div>
+          <div class="ref-info">
+            <h3>Brandwatch — brandwatch.com</h3>
+            <p>Consumer and brand intelligence. Reference for: product screenshot treatment in the hero, testimonial section layout, and how to communicate "narrative" and "insight" to marketing-side buyers.</p>
+          </div>
+          <span class="ref-tag">Product UI</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 4: INVESTMENT -->
+    <div class="section">
+      <div class="section-num">04 — Investment</div>
+      <div class="section-title">One flat fee, no surprises</div>
+
+      <div class="invest-box">
+        <div class="invest-price">$3,200</div>
+        <div class="invest-label">Complete UI/UX Redesign + Webflow Development · ~3–4 weeks</div>
+        <hr class="invest-divider">
+        <ul class="invest-list">
+          <li>Homepage — new hero, product section, client logos, blog preview</li>
+          <li>Platform page (new) — feature breakdown with product UI screenshots</li>
+          <li>About page rebuild — team, investors, origin story</li>
+          <li>Site-wide design system — consistent type, colour, and spacing</li>
+          <li>Custom scroll animations and interactions</li>
+          <li>URL fixes, navigation unification, and redirect setup</li>
+          <li>Footer redesign with social links</li>
+          <li>Fully responsive Webflow build — handed off clean</li>
+        </ul>
+      </div>
+
+      <div class="invest-note">
+        Payment split 50/50 — <strong>$1,600 to begin</strong>, $1,600 on final delivery. First designs within 5 business days of kickoff.
+      </div>
+    </div>
+
+    <!-- SECTION 5: NEXT STEPS -->
+    <div class="section">
+      <div class="section-num">05 — Next Steps</div>
+      <div class="section-title">How we get started</div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Confirm scope & sign off</h3>
+            <p>Reply with any changes you'd like to the scope above. Once aligned, I'll send a simple contract.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Send us your assets</h3>
+            <p>Client logos (even 3–4), product screenshots, team photos, investor logos if available. These unlock Week 1.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>First payment — $1,600</h3>
+            <p>I start within 24 hours. First design concepts in your inbox within 5 business days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-title">Ready when you are.</div>
+    <div class="footer-sub">Questions before signing? Just reply — happy to jump on a quick call.</div>
+    <a class="footer-cta" href="mailto:geetup02@gmail.com?subject=Re%3A%20Vinesight%20Website%20Redesign%20Proposal">Send a message →</a>
+    <div class="footer-meta">
+      <span>Prepared for: Michael @ Vinesight</span>
+      <span>26 June 2026</span>
+      <span>Geet & Darshan Zadafiya · Webflow Premium Partner</span>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
